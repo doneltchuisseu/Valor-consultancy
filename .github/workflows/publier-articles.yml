@@ -1,0 +1,36 @@
+name: Publier les articles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'contenu/**'
+      - 'outils/publier_articles.py'
+      - 'outils/gabarit/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml markdown
+      - name: Générer les pages des articles
+        run: python3 outils/publier_articles.py
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "publication-automatique"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+          else
+            git commit -m "Publication automatique des articles"
+            git push
+          fi

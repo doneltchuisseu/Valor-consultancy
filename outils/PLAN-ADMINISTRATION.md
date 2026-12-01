@@ -31,3 +31,15 @@ Le client veut **publier presque chaque jour** (articles de veille, événements
 ## 5. Règles
 - **Ne jamais publier** dans ce dépôt (public) : fichiers `.sql`, adresses e-mail privées, mots de passe, identifiants.
 - Réponses sobres : l'utilisateur veut peu de texte et des étapes précises.
+
+## 6. Avancement (dernière session)
+- [x] Publication d'articles : `outils/publier_articles.py` lit `contenu/articles/*.md`, génère `docs/actualites/AAAA-MM-JJ-titre.html` et met à jour la liste de `docs/actualites.html`. Testé (ajout, mise à jour, suppression).
+- [x] Gabarit de page : `outils/gabarit/` (extrait d'un article existant).
+- [x] Action GitHub `.github/workflows/publier-articles.yml` (relance le script à chaque changement de `contenu/`).
+- [x] Configuration Pages CMS : `.pages.yml` (collection « Articles »).
+- [x] Mode d'emploi client : `contenu/LISEZ-MOI.md`.
+- [ ] Inviter le premier compte GitHub (Settings → Collaborators) et tester une publication de bout en bout.
+- [ ] Textes des pages modifiables (accueil, À propos, etc.) : à faire, les pages sont générées depuis `structure_pages.json`.
+- [ ] Collection « Photos de l'agenda ».
+- [ ] Rendre `construire_site.py` autonome (il dépend encore de dossiers et zips de l'ancien environnement).
+- [ ] Afficher les nouveaux articles sur l'accueil (section Actualités de `index.html`).
