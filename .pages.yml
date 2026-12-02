@@ -107,3 +107,46 @@ content:
             label: Photo
             type: image
             required: false
+
+  - name: page-services
+    label: Page Services
+    type: file
+    path: contenu/pages/services.yml
+    fields:
+      - name: surtitre
+        label: Petit titre
+        type: string
+        required: true
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: texte
+        label: Phrase sous le titre
+        type: text
+        required: true
+      - name: cartes
+        label: Services (cartes)
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Nom du service
+            type: string
+            required: true
+          - name: texte
+            label: Résumé
+            type: text
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            required: false
+          - name: ajuster
+            label: Photo entière (sans recadrage)
+            type: boolean
+            default: false
+          - name: lien
+            label: Page du service (ne pas modifier sauf demande)
+            type: string
+            required: true

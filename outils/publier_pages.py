@@ -97,10 +97,38 @@ def publier_a_propos(donnees):
     return chemin
 
 
+def carte_service(c):
+    lien = html.escape(str(c.get('lien', '')).strip(), quote=True)
+    image = html.escape(str(c.get('image', '')).strip(), quote=True)
+    classe = 'scimg fit' if c.get('ajuster') else 'scimg'
+    return (
+        f'<a class="sc item" href="{lien}"><div class="{classe}">'
+        f'<img src="{image}" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')"></div>'
+        f'<h3>{html.escape(str(c.get("titre", "")).strip(), quote=True)}</h3>'
+        f'<p>{html.escape(str(c.get("texte", "")).strip(), quote=True)}</p>'
+        '<span class="more">En savoir plus <i class="sq2">→</i></span></a>'
+    )
+
+
+def publier_services(donnees):
+    chemin = os.path.join(DOSSIER_SITE, 'services.html')
+    with open(chemin, encoding='utf-8') as f:
+        page = f.read()
+    page = remplacer_repere(page, 'surtitre', texte_html(donnees.get('surtitre')))
+    page = remplacer_repere(page, 'titre', texte_html(donnees.get('titre')))
+    page = remplacer_repere(page, 'texte', texte_html(donnees.get('texte')))
+    cartes = ''.join(carte_service(c) for c in (donnees.get('cartes') or []))
+    page = remplacer_repere(page, 'cartes', cartes)
+    with open(chemin, 'w', encoding='utf-8') as f:
+        f.write(page)
+    return chemin
+
+
 # Pages modifiables : nom du fichier de contenu -> fonction de publication
 PAGES = {
     'formations': publier_formations,
     'a-propos': publier_a_propos,
+    'services': publier_services,
 }
 
 

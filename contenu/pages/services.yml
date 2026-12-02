@@ -1,0 +1,39 @@
+surtitre: Services
+titre: Notre offre de services
+texte: Nous positionnons nos clients à l’avant-garde de leur domaine. Un interlocuteur unique vous est dédié tout au long de la mission. Un devis gratuit est proposé.
+cartes:
+- titre: AUDIT EXTERNE
+  texte: Examiner le processus, les règles d’organisation ou les procédures qualité en vigueur ?
+  image: /wp-content/uploads/pool/diagramme-ishikawa.png.webp
+  lien: services/audit-externe.html
+  ajuster: true
+- titre: LEADERSHIP
+  texte: Comment déterminer la meilleure façon, dans votre organisation, de mobiliser les énergies autour d’une action collective…
+  image: /wp-content/uploads/pool/IMG-20220826-WA0053.jpg
+  lien: services/leadership.html
+  ajuster: false
+- titre: CONDUITE DU CHANGEMENT
+  texte: Vous partagez l’idée que le changement est la clé de voûte de l’évolution individuelle ou collective.
+  image: /wp-content/uploads/pool/istockphoto-600418448-612x612-1.jpg.webp
+  lien: services/conduite-du-changement.html
+  ajuster: false
+- titre: CONSEIL CARRIÈRE
+  texte: 'Les femmes sont confrontées au défi de la crise sanitaire : Les Nations Unies ont annoncé un déclin dans la conquête de…'
+  image: /wp-content/uploads/pool/istockphoto-1256446514-612x612-1.jpg.webp
+  lien: services/conseil-carriere.html
+  ajuster: false
+- titre: COACHING
+  texte: Vous cherchez un accompagnement personnalisé ?
+  image: /wp-content/uploads/pool/femme-noire-fatiguee-frustree-travaillant-ordinateur-portable-ligne-reflechissant-trop-au-bureau_183219-9039-768x512.jpg.webp
+  lien: services/coaching.html
+  ajuster: false
+- titre: FORMATIONS
+  texte: Vos besoins en formation sont identifiés pour vous-même ou vos équipes ?
+  image: /wp-content/uploads/pool/IMG-20220826-WA0056-1024x1024.jpg
+  lien: services/formations.html
+  ajuster: false
+- titre: DÉVELOPPEMENT LOCAL
+  texte: Elus et Responsables administratifs d'une Collectivité Territoriale Décentralisée (CTD).
+  image: /wp-content/uploads/pool/Triangle-du-Dossier-Technique-Commun-CTD-Le-CTD-est-organise-en-5-modules-Le-module-600x352.jpg
+  lien: services/developpement-local.html
+  ajuster: true
