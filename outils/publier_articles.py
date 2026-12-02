@@ -72,14 +72,18 @@ def corps_en_html(corps):
 
 
 def bloc_video(lien):
+    """Intègre une vidéo YouTube ; pour Facebook ou autre lien, affiche un bouton."""
     if not lien:
         return ''
     m = MOTIF_YOUTUBE.search(lien)
-    if not m:
-        return ''
-    return ('<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'
-            f'{m.group(1)}" title="Vidéo" loading="lazy" allowfullscreen '
-            'style="width:100%;aspect-ratio:16/9;border:0"></iframe></div>')
+    if m:
+        return ('<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'
+                f'{m.group(1)}" title="Vidéo" loading="lazy" allowfullscreen '
+                'style="width:100%;aspect-ratio:16/9;border:0"></iframe></div>')
+    if re.match(r'^https?://', lien.strip()):
+        return (f'<p><a class="btn" href="{html.escape(lien.strip(), quote=True)}" '
+                'target="_blank" rel="noopener">Voir la vidéo</a></p>')
+    return ''
 
 
 def date_fr(d):

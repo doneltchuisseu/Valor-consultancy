@@ -23,11 +23,11 @@ content:
         type: date
         required: true
       - name: image
-        label: Photo (facultatif)
+        label: Photo (facultatif, JPG de moins de 500 Ko)
         type: image
         required: false
       - name: video
-        label: Lien YouTube (facultatif)
+        label: Lien de la vidéo (YouTube ou Facebook, facultatif)
         type: string
         required: false
       - name: publie
