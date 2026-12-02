@@ -7,6 +7,8 @@ on:
       - 'contenu/**'
       - 'outils/publier_articles.py'
       - 'outils/gabarit/**'
+      - 'outils/publier_pages.py'
+      - 'contenu/pages/**'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,8 @@ jobs:
       - run: pip install pyyaml markdown
       - name: Générer les pages des articles
         run: python3 outils/publier_articles.py
+      - name: Mettre à jour les pages modifiables
+        run: python3 outils/publier_pages.py
       - name: Enregistrer les changements
         run: |
           git config user.name "publication-automatique"

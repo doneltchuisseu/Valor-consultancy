@@ -33,3 +33,54 @@ content:
         label: Texte de l'article
         type: rich-text
         required: true
+
+  - name: page-formations
+    label: Page Formations
+    type: file
+    path: contenu/pages/formations.yml
+    fields:
+      - name: hero_image
+        label: Photo d'en-tête
+        type: image
+        required: false
+      - name: hero_titre
+        label: Titre d'en-tête
+        type: text
+        required: true
+      - name: hero_texte
+        label: Texte d'en-tête
+        type: text
+        required: true
+      - name: offre_surtitre
+        label: Petit titre (au-dessus de l'offre)
+        type: string
+        required: true
+      - name: offre_titre
+        label: Titre de l'offre
+        type: string
+        required: true
+      - name: offre_texte
+        label: Phrase sous le titre de l'offre
+        type: text
+        required: true
+      - name: formations
+        label: Formations
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Nom de la formation
+            type: string
+            required: true
+          - name: image
+            label: Photo de la formation
+            type: image
+            required: false
+      - name: bas_titre
+        label: Titre du bas de page
+        type: string
+        required: true
+      - name: bas_texte
+        label: Texte du bas de page
+        type: text
+        required: true
