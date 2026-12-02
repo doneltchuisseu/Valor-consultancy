@@ -84,3 +84,26 @@ content:
         label: Texte du bas de page
         type: text
         required: true
+
+  - name: page-a-propos
+    label: Page À propos
+    type: file
+    path: contenu/pages/a-propos.yml
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: texte
+        label: Texte de présentation
+        type: rich-text
+        required: true
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: false

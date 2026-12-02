@@ -70,9 +70,37 @@ def publier_formations(donnees):
     return chemin
 
 
+def corps_html(valeur):
+    """Texte riche -> HTML. Si le texte contient déjà du HTML, il est gardé tel quel."""
+    valeur = str(valeur or '').strip()
+    if re.search(r'<[a-zA-Z][^>]*>', valeur):
+        return valeur
+    import markdown
+    return markdown.markdown(valeur, extensions=['extra'])
+
+
+def publier_a_propos(donnees):
+    chemin = os.path.join(DOSSIER_SITE, 'a-propos.html')
+    with open(chemin, encoding='utf-8') as f:
+        page = f.read()
+    page = remplacer_repere(page, 'titre', texte_html(donnees.get('titre')))
+    page = remplacer_repere(page, 'texte', corps_html(donnees.get('texte')))
+    galerie = ''
+    for photo in donnees.get('photos') or []:
+        src = html.escape(str(photo.get('image', '')).strip(), quote=True)
+        if src:
+            galerie += (f'<a href="{src}" target="_blank" rel="noopener">'
+                        f'<img src="{src}" alt="" loading="lazy"></a>')
+    page = remplacer_repere(page, 'photos', f'<div class="gal">{galerie}</div>')
+    with open(chemin, 'w', encoding='utf-8') as f:
+        f.write(page)
+    return chemin
+
+
 # Pages modifiables : nom du fichier de contenu -> fonction de publication
 PAGES = {
     'formations': publier_formations,
+    'a-propos': publier_a_propos,
 }
 
 
