@@ -150,3 +150,38 @@ content:
             label: Page du service (ne pas modifier sauf demande)
             type: string
             required: true
+
+  - name: page-nous-rejoindre
+    label: Page Nous rejoindre
+    type: file
+    path: contenu/pages/nous-rejoindre.yml
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: texte
+        label: Phrase d'introduction
+        type: text
+        required: true
+      - name: photo
+        label: Photo (facultatif)
+        type: image
+        required: false
+      - name: offres
+        label: Offres d'emploi
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Intitulé du poste
+            type: string
+            required: true
+          - name: texte
+            label: Description (facultatif)
+            type: text
+            required: false
+          - name: lien
+            label: Lien vers l'annonce (ou adresse de contact)
+            type: string
+            required: true

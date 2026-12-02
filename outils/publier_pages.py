@@ -124,11 +124,35 @@ def publier_services(donnees):
     return chemin
 
 
+def publier_nous_rejoindre(donnees):
+    chemin = os.path.join(DOSSIER_SITE, 'nous-rejoindre.html')
+    with open(chemin, encoding='utf-8') as f:
+        page = f.read()
+    photo = html.escape(str(donnees.get('photo', '')).strip(), quote=True)
+    morceaux = [
+        f'<h3 data-wow-delay="ms">{texte_html(donnees.get("titre"))}</h3>',
+        f'<p>{texte_html(donnees.get("texte"))}</p>',
+    ]
+    if photo:
+        morceaux.append(f'<p><img src="{photo}" alt="recrutement" loading="lazy" style="max-width:100%;height:auto"></p>')
+    for o in donnees.get('offres') or []:
+        lien = html.escape(str(o.get('lien', '')).strip(), quote=True)
+        morceaux.append(f'<h3><a href="{lien}">{texte_html(o.get("titre"))}</a></h3>')
+        if str(o.get('texte', '')).strip():
+            morceaux.append(f'<p>{texte_html(o.get("texte"))}</p>')
+    morceaux.append('<p><a class="btn" href="mailto:info@valorconsultancyafrica.com?subject=Candidature">Envoyer ma candidature</a></p>')
+    page = remplacer_repere(page, 'contenu', ''.join(morceaux))
+    with open(chemin, 'w', encoding='utf-8') as f:
+        f.write(page)
+    return chemin
+
+
 # Pages modifiables : nom du fichier de contenu -> fonction de publication
 PAGES = {
     'formations': publier_formations,
     'a-propos': publier_a_propos,
     'services': publier_services,
+    'nous-rejoindre': publier_nous_rejoindre,
 }
 
 
