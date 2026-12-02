@@ -10,6 +10,7 @@ Chaque page modifiable a :
 Usage : python3 outils/publier_pages.py   (depuis la racine du dépôt)
 """
 import html
+import json
 import os
 import re
 import sys
@@ -147,12 +148,104 @@ def publier_nous_rejoindre(donnees):
     return chemin
 
 
+def bloc_coordonnees(donnees):
+    mail = html.escape(str(donnees.get('email', '')).strip(), quote=True)
+    lien = html.escape(str(donnees.get('linkedin_url', '')).strip(), quote=True)
+    return (
+        f'<div class="ci"><b>Nous trouver</b>{texte_html(donnees.get("lieux"))}</div>'
+        f'<div class="ci"><b>Nous appeler</b>{texte_html(donnees.get("telephones"))}</div>'
+        f'<div class="ci"><b>Nous écrire</b><a href="mailto:{mail}">{mail}</a></div>\n'
+        f'<div class="ci"><b>Nous suivre</b><a href="{lien}" target="_blank" rel="noopener">'
+        f'{texte_html(donnees.get("linkedin_texte"))}</a></div>'
+    )
+
+
+def publier_contact(donnees):
+    chemin = os.path.join(DOSSIER_SITE, 'contact.html')
+    with open(chemin, encoding='utf-8') as f:
+        page = f.read()
+    page = remplacer_repere(page, 'surtitre', texte_html(donnees.get('surtitre')))
+    page = remplacer_repere(page, 'titre', texte_html(donnees.get('titre')))
+    coordonnees = bloc_coordonnees(donnees)
+    page = remplacer_repere(page, 'coordonnees', coordonnees)
+    with open(chemin, 'w', encoding='utf-8') as f:
+        f.write(page)
+    return chemin
+
+
+MOIS_MINUSCULES = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
+                   'août', 'septembre', 'octobre', 'novembre', 'décembre']
+
+
+def lire_actualites():
+    """Liste des articles (const A=[...] de docs/actualites.html), la plus récente d'abord."""
+    with open(os.path.join(DOSSIER_SITE, 'actualites.html'), encoding='utf-8') as f:
+        page = f.read()
+    m = re.search(r'const A=(\[.*?\])\n', page, re.S)
+    if not m:
+        raise RuntimeError('liste des actualités introuvable')
+    return json.loads(m.group(1))
+
+
+def carte_actualite(entree):
+    titre, date_iso, _resume, url = entree
+    y, mois, jour = date_iso.split('-')
+    return (f'<a class="nw" href="{html.escape(url, quote=True)}"><small>{int(jour)} {MOIS_MINUSCULES[int(mois) - 1]} {y}</small>'
+            f'<b>{html.escape(titre, quote=True)}</b><span>En savoir plus →</span></a>')
+
+
+def lire_yml(nom):
+    chemin = os.path.join(DOSSIER_CONTENU, f'{nom}.yml')
+    with open(chemin, encoding='utf-8') as f:
+        return yaml.safe_load(f) or {}
+
+
+def publier_accueil(donnees):
+    chemin = os.path.join(DOSSIER_SITE, 'index.html')
+    with open(chemin, encoding='utf-8') as f:
+        page = f.read()
+    for nom in ('hero_surtitre', 'hero_nom', 'hero_role', 'band_surtitre', 'band_titre',
+                'srv_surtitre', 'srv_titre', 'for_surtitre', 'for_titre',
+                'eq_surtitre', 'eq_titre', 'eq_texte', 'ct_surtitre', 'ct_titre'):
+        page = remplacer_repere(page, nom, texte_html(donnees.get(nom)))
+    page = remplacer_repere(page, 'hero_titre', texte_html(donnees.get('hero_titre')))
+    page = remplacer_repere(page, 'hero_texte', corps_html(donnees.get('hero_texte')))
+    page = remplacer_repere(page, 'hero_image', html.escape(str(donnees.get('hero_image', '')).strip(), quote=True))
+
+    # services et formations : mêmes données que leurs pages
+    services = lire_yml('services').get('cartes') or []
+    page = remplacer_repere(page, 'srv_cartes', ''.join(carte_service(c) for c in services))
+    formations = lire_yml('formations').get('formations') or []
+    page = remplacer_repere(page, 'for_cartes', ''.join(carte_formation(f) for f in formations))
+
+    membres = ''
+    for m in donnees.get('eq_membres') or []:
+        photo = html.escape(str(m.get('photo', '')).strip(), quote=True)
+        nom = html.escape(str(m.get('nom', '')).strip(), quote=True)
+        lien = str(m.get('lien', '') or '').strip()
+        action = (f'<a class="sq" href="{html.escape(lien, quote=True)}">+</a>' if lien else '<i class="sq">+</i>')
+        membres += (f'<div class="tm"><div class="tmimg"><img src="{photo}" alt="{nom}" loading="lazy"></div>'
+                    f'<div class="tmb"><div><b>{nom}</b><span>{html.escape(str(m.get("role", "")).strip(), quote=True)}</span></div>'
+                    f'{action}</div></div>')
+    page = remplacer_repere(page, 'eq_membres', membres)
+
+    # six dernières actualités, mises à jour automatiquement
+    page = remplacer_repere(page, 'nouvelles', ''.join(carte_actualite(e) for e in lire_actualites()[:6]))
+
+    page = remplacer_repere(page, 'ct_coordonnees', bloc_coordonnees(lire_yml('contact')))
+    with open(chemin, 'w', encoding='utf-8') as f:
+        f.write(page)
+    return chemin
+
+
 # Pages modifiables : nom du fichier de contenu -> fonction de publication
 PAGES = {
     'formations': publier_formations,
     'a-propos': publier_a_propos,
     'services': publier_services,
     'nous-rejoindre': publier_nous_rejoindre,
+    'contact': publier_contact,
+    'index': publier_accueil,
 }
 
 

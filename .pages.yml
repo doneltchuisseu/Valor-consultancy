@@ -185,3 +185,132 @@ content:
             label: Lien vers l'annonce (ou adresse de contact)
             type: string
             required: true
+
+  - name: page-accueil
+    label: Page Accueil
+    type: file
+    path: contenu/pages/index.yml
+    fields:
+      - name: hero_surtitre
+        label: Petit titre (accueil)
+        type: string
+        required: true
+      - name: hero_titre
+        label: Grand titre (accueil)
+        type: text
+        required: true
+      - name: hero_texte
+        label: Texte d'introduction (accueil)
+        type: rich-text
+        required: true
+      - name: hero_nom
+        label: Nom de la présidente (signature)
+        type: string
+        required: true
+      - name: hero_role
+        label: Fonction (signature)
+        type: string
+        required: true
+      - name: hero_image
+        label: Photo d'accueil
+        type: image
+        required: false
+      - name: band_surtitre
+        label: Bandeau - petit titre
+        type: string
+        required: true
+      - name: band_titre
+        label: Bandeau - titre
+        type: string
+        required: true
+      - name: srv_surtitre
+        label: Services - petit titre
+        type: string
+        required: true
+      - name: srv_titre
+        label: Services - titre
+        type: string
+        required: true
+      - name: for_surtitre
+        label: Formations - petit titre
+        type: string
+        required: true
+      - name: for_titre
+        label: Formations - titre
+        type: string
+        required: true
+      - name: eq_surtitre
+        label: Équipe - petit titre
+        type: string
+        required: true
+      - name: eq_titre
+        label: Équipe - titre
+        type: string
+        required: true
+      - name: eq_texte
+        label: Équipe - phrase
+        type: text
+        required: true
+      - name: eq_membres
+        label: Membres de l'équipe
+        type: object
+        list: true
+        fields:
+          - name: photo
+            label: Photo
+            type: image
+            required: false
+          - name: nom
+            label: Nom
+            type: string
+            required: true
+          - name: role
+            label: Fonction
+            type: string
+            required: true
+          - name: lien
+            label: Page de la personne (facultatif)
+            type: string
+            required: false
+      - name: ct_surtitre
+        label: Contact (bas de page) - petit titre
+        type: string
+        required: true
+      - name: ct_titre
+        label: Contact (bas de page) - titre
+        type: string
+        required: true
+
+  - name: page-contact
+    label: Page Contact
+    type: file
+    path: contenu/pages/contact.yml
+    fields:
+      - name: surtitre
+        label: Petit titre
+        type: string
+        required: true
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: lieux
+        label: Lieux
+        type: string
+        required: true
+      - name: telephones
+        label: Téléphones
+        type: string
+        required: true
+      - name: email
+        label: Adresse e-mail
+        type: string
+        required: true
+      - name: linkedin_texte
+        label: LinkedIn - nom affiché
+        type: string
+        required: true
+      - name: linkedin_url
+        label: LinkedIn - adresse
+        type: string
+        required: true
