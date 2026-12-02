@@ -8,16 +8,11 @@ content:
     label: Articles
     type: collection
     path: contenu/articles
-    format: markdown
-    create: true
-    delete: true
-    filename: "{year}-{month}-{day}-{primary}.md"
     fields:
       - name: title
         label: Titre
         type: string
         required: true
-        primary: true
       - name: date
         label: Date de publication
         type: date
