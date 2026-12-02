@@ -1,0 +1,40 @@
+# Configuration de l'espace de publication (Pages CMS : app.pagescms.org)
+media:
+  input: docs/contenu/images
+  output: /contenu/images
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: contenu/articles
+    format: markdown
+    create: true
+    delete: true
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+        primary: true
+      - name: date
+        label: Date de publication
+        type: date
+        required: true
+      - name: image
+        label: Photo (facultatif, JPG de moins de 500 Ko)
+        type: image
+        required: false
+      - name: video
+        label: Lien de la vidéo (YouTube ou Facebook, facultatif)
+        type: string
+        required: false
+      - name: publie
+        label: Publié sur le site
+        type: boolean
+        default: true
+      - name: body
+        label: Texte de l'article
+        type: rich-text
+        required: true
