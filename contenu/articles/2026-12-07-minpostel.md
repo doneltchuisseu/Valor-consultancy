@@ -1,7 +1,0 @@
----
-title: MINPOSTEL
-date: 2026-12-07
-image: /contenu/images/WhatsApp Image 2026-11-24 at 09.57.16 (1).jpeg
-publie: true
----
-LES LIONS INDOMPTABLES ONT REMPORTÉ LEUR PREMIER SACRE CONTINENTAL FACE AUX MALAWITE
