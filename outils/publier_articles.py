@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 import markdown
 import yaml
@@ -97,7 +98,8 @@ def generer_page(art):
     tete = tete.replace('__DESCRIPTION__', html.escape(resume, quote=True))
     image = ''
     if art.get('image'):
-        image = (f'<figure><img src="{html.escape(art["image"], quote=True)}" '
+        adresse = urllib.parse.quote(art["image"], safe="/")
+        image = (f'<figure><img src="{html.escape(adresse, quote=True)}" '
                  f'alt="{html.escape(art["title"], quote=True)}" style="width:100%;height:auto"></figure>')
     section = (
         '<section class="sec"><div class="wrap narrow prose">'
