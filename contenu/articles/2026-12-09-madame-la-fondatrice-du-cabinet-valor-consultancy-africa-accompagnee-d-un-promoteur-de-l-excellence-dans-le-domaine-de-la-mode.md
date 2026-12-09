@@ -10,8 +10,9 @@ El Dabo Ambassadeur de l'Excellence au Cameroun en Afrique et dans le monde.
 
 Il a créé une maison de haute couture africaine. Plusieurs personnalités ont porté leur choix sur ses créations :
 
-Sa Majesté le Sultan Roi des Bamouns 
+- Sa Majesté, le Sultan Roi des Bamoun; 
+- Les Footballeurs Camerounais (Lions et Lionnes Indomptables); 
+- Le personnel du Hilton Hotel Yaoundé.
+- Et bien d'autres.
 
-Les footballeurs Lions et Lionnes Indomptables 
-
-Le personnel du Hilton Hotel Yaoundé
+Ce travail remarquable est reconnu au plus haut lieu, sachons valoriser notre culture et nos talents.
