@@ -1,6 +1,7 @@
 ---
 title: À l’UCAC, les enseignants repensent la pédagogie à l’ère de l’IA
 date: 2026-12-09
+image: /contenu/images/espace_vert2.jpg
 video: https://youtu.be/_Qzqqu3rT5M?si=9RMHlVyh2WMq1bDP
 publie: true
 ---
