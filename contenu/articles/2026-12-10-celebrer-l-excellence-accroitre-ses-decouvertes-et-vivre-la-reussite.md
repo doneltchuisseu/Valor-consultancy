@@ -16,18 +16,13 @@ Les critères principaux sont : être étudiant africain résidant en France aya
 
 Objectifs de l'événement: 
 
-Célébrer les réussites académiques et humaines des étudiants africains;
+- Célébrer les réussites académiques et humaines des étudiants africains;
+- Encourager l'engagement citoyen, social et environnemental;
+- Créer une plateforme de rencontre entre étudiants, institutions et entreprises:
+- Inspirer la jeunesse par des modèles concrets de réussite;
+- Promouvoir la diversité et la représentation positive des talents africains;
+- Favoriser l'insertion professionnelle des étudiants africains.
 
-Encourager l'engagement citoyen, social et environnemental;
-
-Créer une plateforme de rencontre entre étudiants, institutions et entreprises:
-
-Inspirer la jeunesse par des modèles concrets de réussite;
-
-Promouvoir la diversité et la représentation positive des talents africains;
-
-Favoriser l'insertion professionnelle des étudiants africains.
-
-Une vision d'excellence pour l'Afrique et sa diaspora.
+**Une vision d'excellence pour l'Afrique et sa diaspora.**
 
 Inscrivez vous sur [https://africaexcellenceawards.org/](https://africaexcellenceawards.org/)
