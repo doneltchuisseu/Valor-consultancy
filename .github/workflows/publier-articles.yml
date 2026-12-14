@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -27,11 +29,13 @@ jobs:
         run: python3 outils/publier_articles.py
       - name: Mettre à jour les pages modifiables
         run: python3 outils/publier_pages.py
+      - name: Mettre à jour le calendrier de contenu
+        run: python3 outils/generer_calendrier.py
       - name: Enregistrer les changements
         run: |
           git config user.name "publication-automatique"
           git config user.email "actions@users.noreply.github.com"
-          git add docs
+          git add docs contenu/calendrier
           if git diff --cached --quiet; then
             echo "Aucun changement."
           else
