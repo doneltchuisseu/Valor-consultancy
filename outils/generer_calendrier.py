@@ -22,6 +22,11 @@ DOSSIER = os.path.join(RACINE, 'contenu', 'calendrier')
 # Page calendrier (grille) : adresse non référencée, non liée depuis le site
 PAGE = os.path.join(RACINE, 'docs', 'calendrier-vca-k7x2q9m4', 'index.html')
 GABARIT = os.path.join(RACINE, 'outils', 'gabarit', 'calendrier.html')
+# Galerie de photos (même principe : adresse non référencée)
+IMAGES = os.path.join(RACINE, 'docs', 'contenu', 'images')
+PAGE_PHOTOS = os.path.join(RACINE, 'docs', 'photos-vca-m3q8z5', 'index.html')
+GABARIT_PHOTOS = os.path.join(RACINE, 'outils', 'gabarit', 'photos.html')
+EXTENSIONS = ('.jpg', '.jpeg', '.png', '.webp', '.gif')
 
 SUJET = re.compile(r'^(Create|Update|Delete) (contenu/(?:articles|pages)/\S+\.(?:md|yml)) \(via Pages CMS\)$')
 ACTIONS = {
@@ -141,10 +146,28 @@ def ecrire_page():
             f.write(html)
 
 
+def ecrire_galerie():
+    """Génère la page « Photos » à partir de docs/contenu/images (photos de Pages CMS)."""
+    from urllib.parse import quote
+    photos = []
+    if os.path.isdir(IMAGES):
+        for nom in sorted(os.listdir(IMAGES), key=str.lower):
+            if nom.lower().endswith(EXTENSIONS):
+                photos.append({'nom': nom, 'url': '/contenu/images/' + quote(nom)})
+    donnees = json.dumps(photos, ensure_ascii=False).replace('</', '<\\/')
+    html = open(GABARIT_PHOTOS, encoding='utf-8').read().replace('/*DONNEES*/[]', donnees)
+    os.makedirs(os.path.dirname(PAGE_PHOTOS), exist_ok=True)
+    ancien = open(PAGE_PHOTOS, encoding='utf-8').read() if os.path.exists(PAGE_PHOTOS) else ''
+    if ancien != html:
+        with open(PAGE_PHOTOS, 'w', encoding='utf-8') as f:
+            f.write(html)
+
+
 def main():
     os.makedirs(DOSSIER, exist_ok=True)
     crees = sum(ecrire(ev) for ev in evenements())
     ecrire_page()
+    ecrire_galerie()
     print(f'Calendrier : {crees} nouvelle(s) entrée(s).')
 
 

@@ -91,7 +91,8 @@ button{font:inherit;cursor:pointer}
     <button class="nav" id="auj">Aujourd'hui</button>
     <button class="nav" id="suiv" aria-label="Mois suivant">▶</button>
     <div class="mois" id="mois"></div>
-    <button class="nav ajout" id="ajout">＋ Ajouter un contenu</button>
+    <a class="nav" href="/photos-vca-m3q8z5/" style="text-decoration:none;margin-left:auto">📷 Photos</a>
+    <button class="nav ajout" id="ajout" style="margin-left:0">＋ Ajouter un contenu</button>
     <div class="resume" id="resume"></div>
   </div>
   <div class="filtres" id="filtres"></div>
@@ -155,7 +156,8 @@ const OPTIONS=[
  ['Une offre d\'emploi','Page Nous rejoindre','file/page-nous-rejoindre'],
  ['Un membre de l\'équipe ou le texte d\'accueil','Page Accueil','file/page-accueil'],
  ['Un texte ou des photos de présentation','Page À propos','file/page-a-propos'],
- ['De nouvelles coordonnées','Page Contact','file/page-contact']];
+ ['De nouvelles coordonnées','Page Contact','file/page-contact'],
+ ['Des photos','Bibliothèque de photos','media/media']];
 function choisir(k){
   let rappel='';
   if(k){const [a,m,j]=k.split('-').map(Number);rappel=`<div class="date-rappel">📅 Date visée : <b>${esc(JOUR.format(new Date(a,m-1,j)))}</b>. Pensez à la renseigner dans Pages CMS.</div>`}
