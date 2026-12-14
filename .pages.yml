@@ -34,6 +34,45 @@ content:
         type: rich-text
         required: true
 
+  - name: calendrier
+    label: Calendrier de contenu
+    type: collection
+    path: contenu/calendrier
+    view:
+      fields: [date, type, statut, title]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: type
+        label: Type de contenu
+        type: select
+        required: true
+        default: Article
+        options:
+          values: [Article, Formation, Agenda, Page, Réseaux sociaux, Autre]
+      - name: statut
+        label: Statut
+        type: select
+        required: true
+        default: Prévu
+        options:
+          values: [Prévu, Publié, Modifié, Retiré]
+      - name: body
+        label: Notes (facultatif)
+        type: text
+        required: false
+
   - name: page-formations
     label: Page Formations
     type: file

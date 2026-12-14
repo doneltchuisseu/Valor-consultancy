@@ -8,7 +8,14 @@
 
 Pour retirer un article sans le supprimer, décocher **Publié sur le site**.
 
+## Calendrier de contenu
+Dans **Pages CMS** → **Calendrier de contenu** : toutes les publications et modifications, classées par date.
+- Les articles et pages modifiés y apparaissent **automatiquement**.
+- Pour planifier un contenu à venir : **Nouvelle entrée**, statut **Prévu**, puis le passer à **Publié** une fois en ligne.
+- Ce calendrier n'apparaît **pas** sur le site public.
+
 ## Dossiers
+- `contenu/calendrier/` : une entrée par date et par contenu (géré par Pages CMS et automatiquement).
 - `contenu/articles/` : un fichier par article (géré par Pages CMS, ne pas modifier à la main).
 - `docs/contenu/images/` : photos envoyées depuis Pages CMS.
 - `outils/publier_articles.py` : génère les pages (lancé automatiquement).
