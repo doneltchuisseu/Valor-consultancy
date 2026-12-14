@@ -27,6 +27,11 @@ IMAGES = os.path.join(RACINE, 'docs', 'contenu', 'images')
 PAGE_PHOTOS = os.path.join(RACINE, 'docs', 'photos-vca-m3q8z5', 'index.html')
 GABARIT_PHOTOS = os.path.join(RACINE, 'outils', 'gabarit', 'photos.html')
 EXTENSIONS = ('.jpg', '.jpeg', '.png', '.webp', '.gif')
+ARCHIVES = os.path.join(RACINE, 'docs', 'wp-content', 'uploads', 'pool')
+# Archives : on écarte logos, icônes, captures d'écran et fichiers trop petits
+EXCLUS = ('logo', 'icon', 'favicon', 'capture', 'cropped', 'diagramme', 'carte-drapeau', 'sdg',
+          'pdf', 'feedback', 'screenshot', 'bon-', 'banner', 'bandeau', 'flag', 'ishikawa', 'vector')
+TAILLE_MIN = 30000  # octets
 
 SUJET = re.compile(r'^(Create|Update|Delete) (contenu/(?:articles|pages)/\S+\.(?:md|yml)) \(via Pages CMS\)$')
 ACTIONS = {
@@ -146,14 +151,54 @@ def ecrire_page():
             f.write(html)
 
 
+def _racine_nom(nom):
+    """Nom sans .webp, ni suffixe -scaled / -LARGEURxHAUTEUR (pour regrouper les tailles d'une même photo)."""
+    base = re.sub(r'\.webp$', '', nom, flags=re.I)
+    base, _ = os.path.splitext(base)
+    return re.sub(r'-(scaled|\d+x\d+)$', '', base).lower()
+
+
+def photos_archives():
+    """Une seule entrée par photo : la plus grande pour l'affichage, une taille moyenne en miniature."""
+    from urllib.parse import quote
+    if not os.path.isdir(ARCHIVES):
+        return []
+    groupes = {}
+    for nom in os.listdir(ARCHIVES):
+        if not re.sub(r'\.webp$', '', nom, flags=re.I).lower().endswith(('.jpg', '.jpeg', '.png')):
+            continue
+        racine = _racine_nom(nom)
+        taille = os.path.getsize(os.path.join(ARCHIVES, nom))
+        if any(x in racine for x in EXCLUS) or taille < TAILLE_MIN:
+            continue
+        groupes.setdefault(racine, []).append((taille, nom))
+    photos = []
+    for racine in sorted(groupes):
+        variantes = groupes[racine]
+        grand = max(variantes)[1]
+        # miniature : plus petite variante d'au moins 300 px de large, sinon la grande
+        minis = []
+        for _, nom in variantes:
+            m = re.search(r'-(\d+)x\d+', nom)
+            if m and int(m.group(1)) >= 300:
+                minis.append((int(m.group(1)), nom))
+        mini = min(minis)[1] if minis else grand
+        base = '/wp-content/uploads/pool/'
+        photos.append({'nom': grand, 'url': base + quote(grand), 'mini': base + quote(mini),
+                       'album': 'Archives'})
+    return photos
+
+
 def ecrire_galerie():
-    """Génère la page « Photos » à partir de docs/contenu/images (photos de Pages CMS)."""
+    """Génère la page « Photos » : photos récentes (Pages CMS) puis archives de l'ancien site."""
     from urllib.parse import quote
     photos = []
     if os.path.isdir(IMAGES):
         for nom in sorted(os.listdir(IMAGES), key=str.lower):
             if nom.lower().endswith(EXTENSIONS):
-                photos.append({'nom': nom, 'url': '/contenu/images/' + quote(nom)})
+                url = '/contenu/images/' + quote(nom)
+                photos.append({'nom': nom, 'url': url, 'mini': url, 'album': 'Récentes'})
+    photos += photos_archives()
     donnees = json.dumps(photos, ensure_ascii=False).replace('</', '<\\/')
     html = open(GABARIT_PHOTOS, encoding='utf-8').read().replace('/*DONNEES*/[]', donnees)
     os.makedirs(os.path.dirname(PAGE_PHOTOS), exist_ok=True)

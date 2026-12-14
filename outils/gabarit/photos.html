@@ -22,6 +22,7 @@ h1{font-family:"Roboto Condensed",Arial Narrow,sans-serif;font-size:28px;font-we
 .btn:hover{border-color:var(--g);color:var(--g)}
 .btn.p{background:var(--g);border-color:var(--g);color:#fff}.btn.p:hover{background:#0da561;color:#fff}
 main{padding:24px 0 48px}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.onglet{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.onglet.on{background:var(--g);border-color:var(--g);color:#fff}
 .info{color:var(--mut);font-size:14px;margin-bottom:16px}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .ph{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;background:#e9eeeb;aspect-ratio:4/3;cursor:pointer}
@@ -46,6 +47,7 @@ main{padding:24px 0 48px}
   </div>
 </div></header>
 <main><div class="wrap">
+  <div class="onglets" id="onglets"></div>
   <p class="info" id="info"></p>
   <div class="grille" id="grille"></div>
   <div class="video">🎬 Les vidéos seront disponibles ici prochainement.</div>
@@ -59,11 +61,19 @@ const PHOTOS=/*DONNEES*/[];
 const CMS_MEDIAS='https://app.pagescms.org/github/doneltchuisseu/Valor-consultancy/main/media/media';
 document.getElementById('ajout').href=CMS_MEDIAS;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('info').textContent=PHOTOS.length?`${PHOTOS.length} photo${PHOTOS.length>1?'s':''}. Cliquez sur une photo pour l'agrandir ou la télécharger.`:'';
+const ALBUMS=['Toutes',...new Set(PHOTOS.map(p=>p.album))];
+let album='Toutes',liste=PHOTOS;
 const g=document.getElementById('grille');
-g.innerHTML=PHOTOS.length?PHOTOS.map((p,i)=>`<button class="ph" data-i="${i}" aria-label="${esc(p.nom)}"><img src="${esc(p.url)}" alt="${esc(p.nom)}" loading="lazy"></button>`).join(''):'<div class="vide">Aucune photo pour le moment.</div>';
+function dessiner(){
+  liste=album==='Toutes'?PHOTOS:PHOTOS.filter(p=>p.album===album);
+  document.getElementById('onglets').innerHTML=ALBUMS.length>2?ALBUMS.map(a=>`<button class="onglet${a===album?' on':''}" data-a="${esc(a)}">${esc(a)} (${a==='Toutes'?PHOTOS.length:PHOTOS.filter(p=>p.album===a).length})</button>`).join(''):'';
+  document.getElementById('info').textContent=liste.length?`${liste.length} photo${liste.length>1?'s':''}. Cliquez sur une photo pour l'agrandir ou la télécharger.`:'';
+  g.innerHTML=liste.length?liste.map((p,i)=>`<button class="ph" data-i="${i}" aria-label="${esc(p.nom)}"><img src="${esc(p.mini||p.url)}" alt="${esc(p.nom)}" loading="lazy" decoding="async"></button>`).join(''):'<div class="vide">Aucune photo pour le moment.</div>';
+}
+document.getElementById('onglets').onclick=e=>{const b=e.target.closest('.onglet');if(b){album=b.dataset.a;dessiner()}};
+dessiner();
 let cur=0;
-function voir(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];document.getElementById('lbimg').src=p.url;document.getElementById('nom').textContent=p.nom;const d=document.getElementById('dl');d.href=p.url;d.setAttribute('download',p.nom);document.getElementById('lb').classList.add('on')}
+function voir(i){cur=(i+liste.length)%liste.length;const p=liste[cur];document.getElementById('lbimg').src=p.url;document.getElementById('nom').textContent=p.nom;const d=document.getElementById('dl');d.href=p.url;d.setAttribute('download',p.nom);document.getElementById('lb').classList.add('on')}
 g.onclick=e=>{const b=e.target.closest('.ph');if(b)voir(+b.dataset.i)};
 document.getElementById('prec').onclick=()=>voir(cur-1);
 document.getElementById('suiv').onclick=()=>voir(cur+1);
