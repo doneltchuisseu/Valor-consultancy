@@ -61,6 +61,13 @@ button{font:inherit;cursor:pointer}
 .st.Retiré{color:var(--red)}.st.Publié{color:var(--g)}.st.Prévu{color:#b7791f}
 .note{color:var(--mut);font-size:14px;margin-top:4px;white-space:pre-wrap}
 .actions{border-top:1px solid var(--line);margin-top:6px;padding-top:16px;display:flex;gap:10px;flex-wrap:wrap}.actions a{text-decoration:none;font-weight:500;font-size:14px;border-radius:8px;padding:9px 14px;border:1px solid var(--line);color:var(--ink)}.actions a.p{background:var(--g);border-color:var(--g);color:#fff}.aide{color:var(--mut);font-size:13px;margin-top:10px;width:100%}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.opt:hover{border-color:var(--g);background:#f6fcf9}
+.opt b{display:block;font-size:15px}.opt span{font-size:13px;color:var(--mut)}
+.opt.plan{grid-column:1/-1;border-style:dashed;background:var(--alt)}
+.date-rappel{background:#fff8e6;border:1px solid #f2dfa6;border-radius:8px;padding:9px 12px;font-size:14px;margin-top:12px}
+@media(max-width:520px){.choix{grid-template-columns:1fr}}
 .fermer{float:right;border:0;background:var(--alt);width:34px;height:34px;border-radius:50%;font-size:18px}
 @media(max-width:760px){
  .sub{margin-left:0;width:100%}.mois{font-size:24px;min-width:0}.ajout{margin-left:0}.resume{margin-left:0;width:100%}
@@ -84,7 +91,7 @@ button{font:inherit;cursor:pointer}
     <button class="nav" id="auj">Aujourd'hui</button>
     <button class="nav" id="suiv" aria-label="Mois suivant">▶</button>
     <div class="mois" id="mois"></div>
-    <a class="nav ajout" id="ajout" target="_blank" rel="noopener">＋ Ajouter un contenu</a>
+    <button class="nav ajout" id="ajout">＋ Ajouter un contenu</button>
     <div class="resume" id="resume"></div>
   </div>
   <div class="filtres" id="filtres"></div>
@@ -95,8 +102,8 @@ button{font:inherit;cursor:pointer}
 </div></main>
 <div class="panneau" id="panneau"><div class="carte" id="carte"></div></div>
 <script>
-const CMS='https://app.pagescms.org/doneltchuisseu/Valor-consultancy/main/collection/';
-const DATA=[{"date": "2026-12-02", "titre": "yy", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-07", "titre": "MINPOSTEL", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-07", "titre": "MINPOSTEL", "type": "Article", "statut": "Retiré", "notes": ""}, {"date": "2026-12-08", "titre": "JOURNEE INTERNATIONALE DE LA LUTTE CONTRE LA CORRUPTION 09 DECEMBRE SOUS LE T", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-08", "titre": "JOURNEE INTERNATIONALE DE LA LUTTE CONTRE LA CORRUPTION 09 DECEMBRE SOUS LE THEME: FAIRE LE LIEN: révéler les connexions entre la corruption et la criminalité.", "type": "Article", "statut": "Retiré", "notes": ""}, {"date": "2026-12-09", "titre": "Page Contact", "type": "Page", "statut": "Modifié", "notes": ""}, {"date": "2026-12-09", "titre": "95 ans au service de la santé : l’Hôpital central de Yaoundé célèbre son histoire et prépare son centenaire", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "À l’UCAC, les enseignants repensent la pédagogie à l’ère de l’IA", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "LES GRANDS CHIFFRES DU BUDGET DU CAMEROUN EN 2027", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "MADAME LA FONDATRICE DU CABINET VALOR CONSULTANCY AFRICA ACCOMPAGNEE D'UN PROMOTEUR DE L'EXCELLENCE DANS LE DOMAINE DE LA MODE", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "SESSION PARLEMENTAIRE DU MOIS DE NOVEMBRE 2026", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "Les grands chiffres du projet de budget 2027", "type": "Article", "statut": "Retiré", "notes": ""}, {"date": "2026-12-10", "titre": "Célébrer l'excellence, accroître ses découvertes et vivre la réussite.", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-11", "titre": "CONFÉRENCE DE PRESSE DES JCIA AU SIÈGE DE L'UNESCO", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-11", "titre": "L’Intelligence Artificielle au cœur du développement du Cameroun !", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-11", "titre": "PENSÉE DU JOUR : « Ce n'est pas la force, mais la persévérance, qui fait les grandes œuvres. » dixit Samuel Johnson", "type": "Article", "statut": "Publié", "notes": ""}];
+const CMS='https://app.pagescms.org/doneltchuisseu/Valor-consultancy/main/';
+const DATA=[{"date": "2026-12-02", "titre": "yy", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-07", "titre": "MINPOSTEL", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-07", "titre": "MINPOSTEL", "type": "Article", "statut": "Retiré", "page": "Actualités", "notes": ""}, {"date": "2026-12-08", "titre": "JOURNEE INTERNATIONALE DE LA LUTTE CONTRE LA CORRUPTION 09 DECEMBRE SOUS LE T", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-08", "titre": "JOURNEE INTERNATIONALE DE LA LUTTE CONTRE LA CORRUPTION 09 DECEMBRE SOUS LE THEME: FAIRE LE LIEN: révéler les connexions entre la corruption et la criminalité.", "type": "Article", "statut": "Retiré", "page": "Actualités", "notes": ""}, {"date": "2026-12-09", "titre": "Page Contact", "type": "Page", "statut": "Modifié", "page": "Contact", "notes": ""}, {"date": "2026-12-09", "titre": "95 ans au service de la santé : l’Hôpital central de Yaoundé célèbre son histoire et prépare son centenaire", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-09", "titre": "À l’UCAC, les enseignants repensent la pédagogie à l’ère de l’IA", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-09", "titre": "LES GRANDS CHIFFRES DU BUDGET DU CAMEROUN EN 2027", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-09", "titre": "MADAME LA FONDATRICE DU CABINET VALOR CONSULTANCY AFRICA ACCOMPAGNEE D'UN PROMOTEUR DE L'EXCELLENCE DANS LE DOMAINE DE LA MODE", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-09", "titre": "SESSION PARLEMENTAIRE DU MOIS DE NOVEMBRE 2026", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-09", "titre": "Les grands chiffres du projet de budget 2027", "type": "Article", "statut": "Retiré", "page": "Actualités", "notes": ""}, {"date": "2026-12-10", "titre": "Célébrer l'excellence, accroître ses découvertes et vivre la réussite.", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-11", "titre": "CONFÉRENCE DE PRESSE DES JCIA AU SIÈGE DE L'UNESCO", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-11", "titre": "L’Intelligence Artificielle au cœur du développement du Cameroun !", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}, {"date": "2026-12-11", "titre": "PENSÉE DU JOUR : « Ce n'est pas la force, mais la persévérance, qui fait les grandes œuvres. » dixit Samuel Johnson", "type": "Article", "statut": "Publié", "page": "Actualités", "notes": ""}];
 const COULEURS={Article:'#0FB86F',Page:'#2f3133',Formation:'#f2b632',Agenda:'#3b82f6','Réseaux sociaux':'#a855f7',Autre:'#8a9399'};
 const couleur=t=>COULEURS[t]||COULEURS.Autre;
 const pad=n=>String(n).padStart(2,'0');
@@ -136,9 +143,25 @@ function dessiner(){
 function ouvrir(k){
   const [a,m,j]=k.split('-').map(Number),ev=(parJour()[k]||[]);
   document.getElementById('carte').innerHTML=`<button class="fermer" aria-label="Fermer">✕</button><h2>${esc(JOUR.format(new Date(a,m-1,j)))}</h2>`+
-   (ev.length?ev.map(e=>`<div class="item"><span class="tag ${esc(e.type)}" style="--c:${couleur(e.type)}">${esc(e.type)}</span><span class="st ${esc(e.statut)}">${esc(e.statut)}</span><b>${esc(e.titre)}</b>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>`).join(''):'<p class="vide">Aucun contenu ce jour-là.</p>');
-  const jour=JOUR.format(new Date(a,m-1,j));
-  document.getElementById('carte').insertAdjacentHTML('beforeend',`<div class="actions"><a class="p" href="${CMS}calendrier/new" target="_blank" rel="noopener">＋ Planifier un contenu</a><a href="${CMS}articles/new" target="_blank" rel="noopener">Rédiger un article</a><p class="aide">Pages CMS s'ouvre dans un nouvel onglet (connexion requise). Choisissez la date : <b>${esc(jour)}</b>.</p></div>`);
+   (ev.length?ev.map(e=>`<div class="item"><span class="tag ${esc(e.type)}" style="--c:${couleur(e.type)}">${esc(e.type)}</span><span class="st ${esc(e.statut)}">${esc(e.statut)}</span><b>${esc(e.titre)}</b>${e.page?`<div class="note">Page : ${esc(e.page)}</div>`:''}${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>`).join(''):'<p class="vide">Aucun contenu ce jour-là.</p>');
+  document.getElementById('carte').insertAdjacentHTML('beforeend',`<div class="actions"><a class="p" href="#" id="ajout-jour">＋ Ajouter un contenu ce jour</a></div>`);
+  document.getElementById('ajout-jour').onclick=e=>{e.preventDefault();choisir(k)};
+  document.getElementById('panneau').classList.add('on');
+}
+const OPTIONS=[
+ ['Un article d\'actualité','Page Actualités','collection/articles/new'],
+ ['Une formation','Page Formations','file/page-formations'],
+ ['Un service','Page Services','file/page-services'],
+ ['Une offre d\'emploi','Page Nous rejoindre','file/page-nous-rejoindre'],
+ ['Un membre de l\'équipe ou le texte d\'accueil','Page Accueil','file/page-accueil'],
+ ['Un texte ou des photos de présentation','Page À propos','file/page-a-propos'],
+ ['De nouvelles coordonnées','Page Contact','file/page-contact']];
+function choisir(k){
+  let rappel='';
+  if(k){const [a,m,j]=k.split('-').map(Number);rappel=`<div class="date-rappel">📅 Date visée : <b>${esc(JOUR.format(new Date(a,m-1,j)))}</b>. Pensez à la renseigner dans Pages CMS.</div>`}
+  document.getElementById('carte').innerHTML=`<button class="fermer" aria-label="Fermer">✕</button><h2 style="text-transform:none">Que voulez-vous publier ?</h2><p class="note">Choisissez le contenu : Pages CMS s'ouvre directement sur la bonne page (nouvel onglet, connexion requise).</p>${rappel}<div class="choix">`+
+   OPTIONS.map(o=>`<a class="opt" href="${CMS}${o[2]}" target="_blank" rel="noopener"><b>${esc(o[0])}</b><span>→ ${esc(o[1])}</span></a>`).join('')+
+   `<a class="opt plan" href="${CMS}collection/calendrier/new" target="_blank" rel="noopener"><b>Seulement le planifier dans le calendrier</b><span>Note « Prévu » avec la date et la page concernée, sans rien publier maintenant</span></a></div>`;
   document.getElementById('panneau').classList.add('on');
 }
 const fermer=()=>document.getElementById('panneau').classList.remove('on');
@@ -149,7 +172,7 @@ document.getElementById('grille').onclick=e=>{const c=e.target.closest('.cell');
 document.getElementById('filtres').onclick=e=>{const b=e.target.closest('.f');if(!b)return;const t=b.dataset.t;actifs.has(t)?actifs.delete(t):actifs.add(t);filtres();dessiner()};
 document.getElementById('panneau').onclick=e=>{if(e.target.id==='panneau'||e.target.closest('.fermer'))fermer()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')fermer()});
-document.getElementById('ajout').href=CMS+'calendrier/new';
+document.getElementById('ajout').onclick=()=>choisir(null);
 filtres();dessiner();
 </script>
 </body>
