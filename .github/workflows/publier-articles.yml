@@ -9,6 +9,7 @@ on:
       - 'outils/gabarit/**'
       - 'outils/publier_pages.py'
       - 'contenu/pages/**'
+      - 'docs/contenu/images/**'
   workflow_dispatch:
 
 permissions:
