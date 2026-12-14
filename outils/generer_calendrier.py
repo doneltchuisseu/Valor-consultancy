@@ -117,8 +117,15 @@ def lire_entrees():
             continue
         if not meta.get('date'):
             continue
-        entrees.append({'date': str(meta['date'])[:10], 'titre': str(meta.get('title', '')),
-                        'type': str(meta.get('type', 'Autre')), 'statut': str(meta.get('statut', 'Publié')),
+        type_ = str(meta.get('type', 'Autre'))
+        titre = str(meta.get('title', ''))
+        page = str(meta.get('page') or '')
+        if not page and type_ == 'Article':
+            page = 'Actualités'
+        elif not page and titre.startswith('Page '):
+            page = titre[5:]
+        entrees.append({'date': str(meta['date'])[:10], 'titre': titre, 'type': type_,
+                        'statut': str(meta.get('statut', 'Publié')), 'page': page,
                         'notes': m.group(2).strip()})
     return entrees
 

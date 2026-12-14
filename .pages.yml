@@ -68,6 +68,12 @@ content:
         default: Prévu
         options:
           values: [Prévu, Publié, Modifié, Retiré]
+      - name: page
+        label: Page du site concernée
+        type: select
+        required: false
+        options:
+          values: [Actualités, Accueil, À propos, Formations, Services, Nous rejoindre, Contact, Agenda]
       - name: body
         label: Notes (facultatif)
         type: text
