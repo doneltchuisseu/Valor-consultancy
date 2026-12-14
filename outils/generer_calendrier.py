@@ -8,6 +8,8 @@ devient une entrée du calendrier : article créé / modifié / retiré, page mo
   réécrite (les notes ajoutées à la main sont donc conservées).
 - Les entrées saisies à la main dans Pages CMS (ex. contenu « Prévu ») ne sont pas touchées.
 """
+import glob
+import json
 import os
 import re
 import subprocess
@@ -17,6 +19,9 @@ import yaml
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSSIER = os.path.join(RACINE, 'contenu', 'calendrier')
+# Page calendrier (grille) : adresse non référencée, non liée depuis le site
+PAGE = os.path.join(RACINE, 'docs', 'calendrier-vca-k7x2q9m4', 'index.html')
+GABARIT = os.path.join(RACINE, 'outils', 'gabarit', 'calendrier.html')
 
 SUJET = re.compile(r'^(Create|Update|Delete) (contenu/(?:articles|pages)/\S+\.(?:md|yml)) \(via Pages CMS\)$')
 ACTIONS = {
@@ -99,9 +104,40 @@ def ecrire(ev):
     return True
 
 
+def lire_entrees():
+    entrees = []
+    for chemin in sorted(glob.glob(os.path.join(DOSSIER, '*.md'))):
+        brut = open(chemin, encoding='utf-8').read()
+        m = re.match(r'---\n(.*?)\n---\n?(.*)', brut, re.S)
+        if not m:
+            continue
+        try:
+            meta = yaml.safe_load(m.group(1)) or {}
+        except yaml.YAMLError:
+            continue
+        if not meta.get('date'):
+            continue
+        entrees.append({'date': str(meta['date'])[:10], 'titre': str(meta.get('title', '')),
+                        'type': str(meta.get('type', 'Autre')), 'statut': str(meta.get('statut', 'Publié')),
+                        'notes': m.group(2).strip()})
+    return entrees
+
+
+def ecrire_page():
+    """Génère la page calendrier en grille (une seule page HTML autonome)."""
+    donnees = json.dumps(lire_entrees(), ensure_ascii=False).replace('</', '<\\/')
+    html = open(GABARIT, encoding='utf-8').read().replace('/*DONNEES*/[]', donnees)
+    os.makedirs(os.path.dirname(PAGE), exist_ok=True)
+    ancien = open(PAGE, encoding='utf-8').read() if os.path.exists(PAGE) else ''
+    if ancien != html:
+        with open(PAGE, 'w', encoding='utf-8') as f:
+            f.write(html)
+
+
 def main():
     os.makedirs(DOSSIER, exist_ok=True)
     crees = sum(ecrire(ev) for ev in evenements())
+    ecrire_page()
     print(f'Calendrier : {crees} nouvelle(s) entrée(s).')
 
 
