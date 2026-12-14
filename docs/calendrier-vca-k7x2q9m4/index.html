@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Calendrier de contenu · VCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0FB86F;--ink:#101213;--dark:#2f3133;--mut:#5b6266;--line:#e4e8e6;--alt:#f4f7f5;--red:#D92F2F;--y:#f2b632}
+*{box-sizing:border-box;margin:0}
+body{font-family:Roboto,Arial,sans-serif;color:var(--ink);background:var(--alt);min-height:100vh}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:14px;padding:18px 0;flex-wrap:wrap}
+.logo{font-family:"Roboto Condensed",Arial Narrow,sans-serif;font-weight:700;font-size:22px;letter-spacing:.5px;background:var(--g);color:#fff;padding:6px 12px;border-radius:6px}
+h1{font-family:"Roboto Condensed",Arial Narrow,sans-serif;font-size:28px;font-weight:700}
+.sub{color:var(--mut);font-size:14px;margin-left:auto}
+main{padding:24px 0 48px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mois{font-family:"Roboto Condensed",Arial Narrow,sans-serif;font-size:30px;font-weight:700;text-transform:capitalize;min-width:230px}
+button{font:inherit;cursor:pointer}
+.nav{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:500;color:var(--ink)}
+.nav:hover{border-color:var(--g);color:var(--g)}
+.resume{margin-left:auto;color:var(--mut);font-size:14px}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.f{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:14px;color:var(--ink)}
+.f i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.f.off{opacity:.45}
+.f.off i{background:#c5cbc9}
+.cal{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,18,19,.04)}
+.jours,.grille{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.jours div{padding:10px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:var(--alt);border-bottom:1px solid var(--line)}
+.cell{min-height:128px;padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:4px;background:#fff;text-align:left;border-top:0;border-left:0}
+.cell:nth-child(7n){border-right:0}
+.cell:hover{background:#fbfdfc}
+.cell.hors{background:#fafbfa}
+.cell.hors .n{color:#b4bbb8}
+.n{font-size:13px;font-weight:500;color:var(--ink);width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+.cell.auj .n{background:var(--g);color:#fff;font-weight:700}
+.dl{display:none}
+.chip{display:block;width:100%;font-size:12px;line-height:1.25;padding:3px 7px;border-radius:5px;background:var(--c);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.Formation{color:#3b2a00}
+.chip.retire{background:#fdecec;color:var(--red);text-decoration:line-through;border-left:3px solid var(--red)}
+.chip.prevu{background:#fff;color:var(--ink);border:1.5px dashed var(--c)}
+.plus{font-size:12px;color:var(--mut);font-weight:500;padding-left:4px}
+.panneau{position:fixed;inset:0;background:rgba(16,18,19,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.panneau.on{display:flex}
+.carte{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.carte h2{font-family:"Roboto Condensed",Arial Narrow,sans-serif;font-size:24px;text-transform:capitalize;margin-bottom:4px}
+.carte .vide{color:var(--mut);margin-top:12px}
+.item{border-top:1px solid var(--line);padding:14px 0}
+.item:first-of-type{margin-top:12px}
+.item b{display:block;font-size:16px;margin:6px 0 2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff;background:var(--c)}
+.tag.Formation{color:#3b2a00}
+.st{font-size:12px;font-weight:700;margin-left:6px;color:var(--mut)}
+.st.Retiré{color:var(--red)}.st.Publié{color:var(--g)}.st.Prévu{color:#b7791f}
+.note{color:var(--mut);font-size:14px;margin-top:4px;white-space:pre-wrap}
+.fermer{float:right;border:0;background:var(--alt);width:34px;height:34px;border-radius:50%;font-size:18px}
+@media(max-width:760px){
+ .sub{margin-left:0;width:100%}.mois{font-size:24px;min-width:0}.resume{margin-left:0;width:100%}
+ .jours{display:none}.grille{display:block}
+ .cell{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start;border-right:0;padding:12px 14px;width:100%}
+ .cell.vide{display:none}
+ .cell .n{display:none}
+ .dl{display:block;width:100%;font-size:13px;font-weight:700;color:var(--mut);text-transform:capitalize}
+ .chip{white-space:normal}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <span class="logo">VCA</span><h1>Calendrier de contenu</h1>
+  <span class="sub">Ce qui a été publié, modifié ou prévu sur le site</span>
+</div></header>
+<main><div class="wrap">
+  <div class="bar">
+    <button class="nav" id="prec" aria-label="Mois précédent">◀</button>
+    <button class="nav" id="auj">Aujourd'hui</button>
+    <button class="nav" id="suiv" aria-label="Mois suivant">▶</button>
+    <div class="mois" id="mois"></div>
+    <div class="resume" id="resume"></div>
+  </div>
+  <div class="filtres" id="filtres"></div>
+  <div class="cal">
+    <div class="jours"><div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div></div>
+    <div class="grille" id="grille"></div>
+  </div>
+</div></main>
+<div class="panneau" id="panneau"><div class="carte" id="carte"></div></div>
+<script>
+const DATA=[{"date": "2026-12-02", "titre": "yy", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-07", "titre": "MINPOSTEL", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-07", "titre": "MINPOSTEL", "type": "Article", "statut": "Retiré", "notes": ""}, {"date": "2026-12-08", "titre": "JOURNEE INTERNATIONALE DE LA LUTTE CONTRE LA CORRUPTION 09 DECEMBRE SOUS LE T", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-08", "titre": "JOURNEE INTERNATIONALE DE LA LUTTE CONTRE LA CORRUPTION 09 DECEMBRE SOUS LE THEME: FAIRE LE LIEN: révéler les connexions entre la corruption et la criminalité.", "type": "Article", "statut": "Retiré", "notes": ""}, {"date": "2026-12-09", "titre": "Page Contact", "type": "Page", "statut": "Modifié", "notes": ""}, {"date": "2026-12-09", "titre": "95 ans au service de la santé : l’Hôpital central de Yaoundé célèbre son histoire et prépare son centenaire", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "À l’UCAC, les enseignants repensent la pédagogie à l’ère de l’IA", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "LES GRANDS CHIFFRES DU BUDGET DU CAMEROUN EN 2027", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "MADAME LA FONDATRICE DU CABINET VALOR CONSULTANCY AFRICA ACCOMPAGNEE D'UN PROMOTEUR DE L'EXCELLENCE DANS LE DOMAINE DE LA MODE", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "SESSION PARLEMENTAIRE DU MOIS DE NOVEMBRE 2026", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-09", "titre": "Les grands chiffres du projet de budget 2027", "type": "Article", "statut": "Retiré", "notes": ""}, {"date": "2026-12-10", "titre": "Célébrer l'excellence, accroître ses découvertes et vivre la réussite.", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-11", "titre": "CONFÉRENCE DE PRESSE DES JCIA AU SIÈGE DE L'UNESCO", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-11", "titre": "L’Intelligence Artificielle au cœur du développement du Cameroun !", "type": "Article", "statut": "Publié", "notes": ""}, {"date": "2026-12-11", "titre": "PENSÉE DU JOUR : « Ce n'est pas la force, mais la persévérance, qui fait les grandes œuvres. » dixit Samuel Johnson", "type": "Article", "statut": "Publié", "notes": ""}];
+const COULEURS={Article:'#0FB86F',Page:'#2f3133',Formation:'#f2b632',Agenda:'#3b82f6','Réseaux sociaux':'#a855f7',Autre:'#8a9399'};
+const couleur=t=>COULEURS[t]||COULEURS.Autre;
+const pad=n=>String(n).padStart(2,'0');
+const iso=(a,m,j)=>`${a}-${pad(m+1)}-${pad(j)}`;
+const MOIS=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'});
+const JOUR=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const aujd=new Date(),AUJ=iso(aujd.getFullYear(),aujd.getMonth(),aujd.getDate());
+let an=aujd.getFullYear(),mo=aujd.getMonth();
+const actifs=new Set(Object.keys(COULEURS));
+DATA.forEach(e=>{if(!COULEURS[e.type])e.type='Autre'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const classe=e=>e.statut==='Retiré'?' retire':e.statut==='Prévu'?' prevu':'';
+
+function filtres(){
+  const types=[...new Set(['Article','Page','Formation','Agenda',...DATA.map(e=>e.type)])];
+  document.getElementById('filtres').innerHTML=types.map(t=>
+    `<button class="f${actifs.has(t)?'':' off'}" data-t="${esc(t)}" style="--c:${couleur(t)}"><i></i>${esc(t)}</button>`).join('');
+}
+function parJour(){
+  const m={};DATA.filter(e=>actifs.has(e.type)).forEach(e=>(m[e.date]=m[e.date]||[]).push(e));return m;
+}
+function dessiner(){
+  const jours=parJour(),premier=new Date(an,mo,1),dec=(premier.getDay()+6)%7;
+  const debut=new Date(an,mo,1-dec),nb=Math.ceil((dec+new Date(an,mo+1,0).getDate())/7)*7;
+  document.getElementById('mois').textContent=MOIS.format(premier);
+  let html='',total=0;
+  for(let i=0;i<nb;i++){
+    const d=new Date(debut.getFullYear(),debut.getMonth(),debut.getDate()+i),k=iso(d.getFullYear(),d.getMonth(),d.getDate());
+    const ev=jours[k]||[],dansMois=d.getMonth()===mo;if(dansMois)total+=ev.length;
+    const chips=ev.slice(0,3).map(e=>`<span class="chip ${esc(e.type)}${classe(e)}" style="--c:${couleur(e.type)}" title="${esc(e.titre)}">${esc(e.titre)}</span>`).join('');
+    const plus=ev.length>3?`<span class="plus">+ ${ev.length-3} autre${ev.length>4?'s':''}</span>`:'';
+    html+=`<button class="cell${dansMois?'':' hors'}${k===AUJ?' auj':''}${ev.length?'':' vide'}" data-d="${k}"><span class="n">${d.getDate()}</span><span class="dl">${esc(JOUR.format(d))}</span>${chips}${plus}</button>`;
+  }
+  document.getElementById('grille').innerHTML=html;
+  document.getElementById('resume').textContent=total?`${total} élément${total>1?'s':''} ce mois-ci`:'Rien ce mois-ci';
+}
+function ouvrir(k){
+  const [a,m,j]=k.split('-').map(Number),ev=(parJour()[k]||[]);
+  document.getElementById('carte').innerHTML=`<button class="fermer" aria-label="Fermer">✕</button><h2>${esc(JOUR.format(new Date(a,m-1,j)))}</h2>`+
+   (ev.length?ev.map(e=>`<div class="item"><span class="tag ${esc(e.type)}" style="--c:${couleur(e.type)}">${esc(e.type)}</span><span class="st ${esc(e.statut)}">${esc(e.statut)}</span><b>${esc(e.titre)}</b>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>`).join(''):'<p class="vide">Aucun contenu ce jour-là.</p>');
+  document.getElementById('panneau').classList.add('on');
+}
+const fermer=()=>document.getElementById('panneau').classList.remove('on');
+document.getElementById('prec').onclick=()=>{mo--;if(mo<0){mo=11;an--}dessiner()};
+document.getElementById('suiv').onclick=()=>{mo++;if(mo>11){mo=0;an++}dessiner()};
+document.getElementById('auj').onclick=()=>{an=aujd.getFullYear();mo=aujd.getMonth();dessiner()};
+document.getElementById('grille').onclick=e=>{const c=e.target.closest('.cell');if(c)ouvrir(c.dataset.d)};
+document.getElementById('filtres').onclick=e=>{const b=e.target.closest('.f');if(!b)return;const t=b.dataset.t;actifs.has(t)?actifs.delete(t):actifs.add(t);filtres();dessiner()};
+document.getElementById('panneau').onclick=e=>{if(e.target.id==='panneau'||e.target.closest('.fermer'))fermer()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fermer()});
+filtres();dessiner();
+</script>
+</body>
+</html>
